@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>HRDK UBT - READING TEST (10 Qs)</title>
+    <title>HRDK UBT - READING TEST (20 Qs)</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', 'Pyidaungsu', sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -101,16 +101,9 @@
             100% { color: #dc2626; border-bottom-color: #2563eb; }
         }
         .q-text ins, .review-opt ins {
-            font-weight: 900; text-decoration: none; border-bottom: 3.5px solid;
-            animation: textGradient 4s linear infinite; padding: 0 3px;
+            font-weight: 900; text-decoration: none; border-bottom: 3.5px solid; animation: textGradient 4s linear infinite; padding: 0 3px;
         }
 
-        .exam-img-wrap { text-align: center; margin-bottom: 10px; }
-        .exam-img {
-            width: 100%; max-height: 160px; object-fit: contain; border-radius: 8px; cursor: zoom-in;
-            border: 2px solid #8b5cf6; animation: borderFlow 6s infinite; background: #fff;
-        }
-        .img-hint { font-size: 10px; color: #0284c7; font-weight: 800; margin-top: 3px; }
         #img-modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 9999; justify-content: center; align-items: center; padding: 20px; cursor: zoom-out;
         }
@@ -141,7 +134,7 @@
 <body>
     <div id="intro-screen" onclick="startAppWithAudio()">
         <video id="intro-video" playsinline preload="auto">
-            <source src="https://files.catbox.moe/1eantk.mp4" type="audio/mp4">
+            <source src="https://files.catbox.moe/1eantk.mp4" type="video/mp4">
         </video>
         <div class="intro-hint">🔊 စာမေးပွဲစတင်ရန် ဤနေရာကို နှိပ်ပါ (Tap anywhere to start)</div>
     </div>
@@ -154,11 +147,11 @@
         <div id="welcome-screen">
             <div class="ubt-top-banner">
                 <img src="https://i.imgur.com/WA5hd3D.jpeg" alt="Gxoker Logo" class="header-logo">
-                <span class="header-title-text">HRDK UBT - READING TEST (10 Qs)</span>
+                <span class="header-title-text">HRDK UBT - READING TEST (20 Qs)</span>
                 <img src="https://i.imgur.com/WA5hd3D.jpeg" alt="Gxoker Logo" class="header-logo">
             </div>
             <div class="header-banner"><img src="https://i.imgur.com/fq28vPm.jpeg" alt="Banner"></div>
-            <div class="title-container"><div class="title-text">Created By Gxoker EPS-TOPIK 읽기 (၁၀ပုဒ်စာ) စာမေးပွဲ</div></div>
+            <div class="title-container"><div class="title-text">Created By Gxoker EPS-TOPIK 읽기 (20ပုဒ်စာ) စာမေးပွဲ</div></div>
             <div class="login-bottom-logos">
                 <img src="https://i.imgur.com/WA5hd3D.jpeg" alt="Gxoker">
                 <img src="https://i.imgur.com/WA5hd3D.jpeg" alt="Gxoker">
@@ -190,9 +183,11 @@
                 <span class="header-title-text">HRDK UBT READING EXAM</span>
                 <img src="https://i.imgur.com/WA5hd3D.jpeg" alt="Gxoker Logo" class="header-logo">
             </div>
+
             <div class="marquee-container">
                 <div class="marquee-text">✨ Created By Gxoker စနစ်သစ်မေးခွန်းအတန်း - HRDK EPS-TOPIK UBT Reading Examination ✨</div>
             </div>
+
             <div class="top-bar">
                 <div id="header-user-info">User | Sector</div>
                 <div class="timer-badge">⏱️ <span id="timer">15:00</span></div>
@@ -207,6 +202,7 @@
             </div>
             <button class="btn-submit" onclick="finishExam()">SUBMIT (အဖြေတင်သွင်းမည်)</button>
         </div>
+
         <div id="result-screen">
             <div class="ubt-top-banner">
                 <img src="https://i.imgur.com/WA5hd3D.jpeg" alt="Gxoker Logo" class="header-logo" style="height:35px; border-radius:8px;">
@@ -223,7 +219,7 @@
                     <div class="res-row"><span class="res-label">အမည် (Name):</span><span class="res-val" id="res-name">-</span></div>
                     <div class="res-row"><span class="res-label">Passport:</span><span class="res-val" id="res-passport">-</span></div>
                     <div class="res-row"><span class="res-label">Sector:</span><span class="res-val" id="res-sector">-</span></div>
-                    <div class="res-row"><span class="res-label">အမှန် (Correct):</span><span class="res-val" id="res-acc">0 / 10</span></div>
+                    <div class="res-row"><span class="res-label">အမှန် (Correct):</span><span class="res-val" id="res-acc">0 / 20</span></div>
                     <div class="res-row"><span class="res-label">ကြာမြင့်ချိန်:</span><span class="res-val" id="res-time">00:00</span></div>
                 </div>
                 <div class="res-action-grid">
@@ -245,8 +241,7 @@
             <div class="action-container" style="padding: 10px 12px 12px 12px;"><button class="btn-submit" onclick="closeReview()">ရလဒ်စာရွက်သို့ ပြန်သွားမည်</button></div>
         </div>
     </div>
-
-    <script>
+<script>
     const allQuestions = [
         { q: "다음 단어의 비슷한 말은 무엇입니까?\n1. 연세\n<img src='https://i.imgur.com/WA5hd3D.jpeg' class='watermark'>", a: ["성함", "나이", "주소", "직업"], c: 1 },
         { q: "다음 단어의 비슷한 말은 무엇입니까?\n2. 고향\n<img src='https://i.imgur.com/WA5hd3D.jpeg' class='watermark'>", a: ["출신지", "국적", "거주지", "직장"], c: 0 },
@@ -283,10 +278,9 @@
         video.muted = false;
         video.play().then(() => {
             document.querySelector(".intro-hint").style.display = "none";
-        }).catch(err => {
-            console.log("Autoplay blocked, user clicked:", err);
-        });
-        video.onended = function() { closeIntroScreen(); };
+        }).catch(err => console.log("Autoplay blocked, user clicked:", err));
+
+        video.onended = () => closeIntroScreen();
     }
 
     function closeIntroScreen() {
@@ -300,15 +294,13 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         const video = document.getElementById("intro-video");
-        let fallbackTimer = setTimeout(() => { closeIntroScreen(); }, 8000);
+        let fallbackTimer = setTimeout(() => closeIntroScreen(), 8000);
 
         video.play().then(() => {
             document.querySelector(".intro-hint").style.display = "none";
-        }).catch(() => {
-            console.log("User interaction required for audio playback.");
-        });
+        }).catch(() => console.log("User interaction required for audio playback."));
 
-        video.onended = function() {
+        video.onended = () => {
             clearTimeout(fallbackTimer);
             closeIntroScreen();
         };
@@ -345,8 +337,7 @@
             let mins = Math.floor(totalSeconds / 60);
             let secs = totalSeconds % 60;
             tEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-            let percent = (totalSeconds / initialSeconds) * 100;
-            document.getElementById("p-bar").style.width = percent + "%";
+            document.getElementById("p-bar").style.width = `${(totalSeconds / initialSeconds) * 100}%`;
 
             if (totalSeconds <= 0) {
                 clearInterval(timerInterval);
@@ -400,6 +391,7 @@
     function closeImageModal() {
         document.getElementById("img-modal").style.display = "none";
     }
+
     function finishExam() {
         let answeredCount = userAns.filter(ans => ans !== null).length;
         if (answeredCount < allQuestions.length) {
@@ -413,7 +405,7 @@
             if (userAns[i] === item.c) correctCount++;
         });
 
-        const finalScore = correctCount * 10;
+        const finalScore = correctCount * 5;
         const timeUsedSec = initialSeconds - totalSeconds;
         const usedMins = Math.floor(timeUsedSec / 60);
         const usedSecs = timeUsedSec % 60;
@@ -441,11 +433,7 @@
             const isCorrect = userPick === item.c;
             const card = document.createElement("div");
             card.className = "review-card";
-            card.style.background = "#f8fafc";
-            card.style.border = "1px solid #e2e8f0";
-            card.style.borderRadius = "12px";
-            card.style.padding = "12px";
-            card.style.marginBottom = "10px";
+            card.style.cssText = "background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:10px;";
 
             let optsHTML = "";
             item.a.forEach((opt, optIdx) => {
@@ -462,7 +450,7 @@
             });
 
             card.innerHTML = `
-                <div style="font-size:12px; font-weight:700; color:#0f172a; margin-bottom:6px;">မေးခွန်း ${idx + 1} (10 မှတ်)။<br>${item.q}</div>
+                <div style="font-size:12px; font-weight:700; color:#0f172a; margin-bottom:6px;">မေးခွန်း ${idx + 1} (5 မှတ်)။<br>${item.q}</div>
                 <div>${optsHTML}</div>
             `;
             reviewContent.appendChild(card);
@@ -474,6 +462,6 @@
         document.getElementById("review-screen").style.display = "none";
         document.getElementById("result-screen").style.display = "block";
     }
-    </script>
+</script>
 </body>
 </html>
